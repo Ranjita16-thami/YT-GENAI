@@ -3,17 +3,23 @@ import { useNavigate, Link } from 'react-router';
 import '../auth.form.scss'
 import { useAuth } from '../hooks/useAuth';
 
+
 const Login = () => {
     const { loading, handleLogin} = useAuth()
+    const navigate = useNavigate()
     
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Handle login logic here(reload huna didaina)
-        handleLogin({email,password}) //yo handle loginfun le sabai nai handle garxa jastai kati bela api call garera user ko data frontend ma store garne ho  kati bela loading state ko true garne ho
+
+        await handleLogin({email,password})
+
+        setTimeout(() => {
+            navigate("/home")
+        }, 2000)
     }
 
     if(loading){
@@ -30,14 +36,14 @@ const Login = () => {
                     <div className="input-group">
                         <label htmlFor="email">Email</label>
                         <input
-                        onChange={(e) => setEmail(e.target.value)}//two way binding garera email ko value set garxam
+                        onChange={(e) => setEmail(e.target.value)}
                         type="email" name="email" id="email" placeholder='Enter your email' />
                     </div>
 
                     <div className="input-group">
                         <label htmlFor="password">Password</label>
                         <input
-                        onChange={(e) => setPassword(e.target.value)}//two way binding garera password ko value set garxam
+                        onChange={(e) => setPassword(e.target.value)}
                         type="password" name="password" id="password" placeholder='Enter your password' />
                     </div>
 
