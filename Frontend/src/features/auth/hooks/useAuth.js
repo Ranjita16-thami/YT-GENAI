@@ -30,7 +30,7 @@ const handleRegister = async ({username,email,password}) => {
     setUser(data.user)
     } catch (err) {
 
-    }finally{
+    }finally{        
         
     setLoading(false)
 }
